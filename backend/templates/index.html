@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easeroots: The Event Planners</title>
+<style>
+:root { 
+  --primary:#4A3267; 
+  --secondary:#DE638A; 
+  --accent:#F7B9C4; 
+  --bg-light:#F3D9E5; 
+  --bg-white:#C6BADE; 
+  --shadow:0 4px 24px rgba(0,0,0,0.15); 
+}
+
+body { 
+  font-family:'Arial',sans-serif; 
+  margin:0; 
+  background: var(--bg-light); 
+  color:#333; 
+}
+
+h1,h2,h3,h4,h5,h6 { margin:0; } 
+a{text-decoration:none;color:inherit;}
+
+/* Header */
+header{
+  background:var(--primary);
+  color:#fff;
+  text-align:center;
+  padding:20px 0;
+  position:relative;
+}
+header h1{font-size:2.5rem;}
+#logoutBtn {
+  position:absolute;
+  right:20px;
+  top:20px;
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  background:#ff6b6b;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  display:none;
+}
+#logoutBtn:hover{opacity:0.85;}
+
+/* Nav */
+nav{
+  display:flex;
+  justify-content:center;
+  background: var(--secondary);
+  padding:10px 0;
+}
+nav a{
+  margin:0 15px;
+  color:#fff;
+  font-size:1.2rem;
+}
+nav a:hover{text-decoration:underline;}
+
+.hero{
+  background:url("/static/images/bg.png") center/cover no-repeat;
+  color:#fff;
+  text-align:center;
+  padding:40px 20px; /* Increased from 80px to 120px */
+  min-height: 300px; /* Added min-height for larger display */
+}
+.hero h2{
+  font-size:2.8rem;
+  margin-bottom:10px;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.4);
+}
+.hero p{
+  font-size:1.2rem;
+  max-width:700px;
+  margin:0 auto;
+  text-shadow:1px 1px 5px rgba(0,0,0,0.4);
+}
+
+/* Event Categories */
+.event-categories {
+  max-width: 1200px; 
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+.category-card {
+  width: 180px;
+  height: 220px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  padding: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.category-card img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+/* Animation */
+.category-card:hover img {
+  transform: scale(1.1) rotate(-1deg); 
+  box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+}
+.category-card:hover {
+  transform: translateY(-8px) scale(1.05); 
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+.category-card p {
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Vendors */
+.vendor-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+  max-width:1000px;
+  margin:20px auto;
+}
+.vendor-card{
+  background:#fff;
+  border-radius:20px;
+  padding:15px;
+  text-align:center;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.vendor-card:hover{transform: translateY(-5px) scale(1.02);}
+.vendor-img{
+  width:120px;
+  height:120px;
+  border-radius:15px;
+  object-fit:cover;
+  margin-bottom:10px;
+}
+.vendor-badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:12px;
+  color:#fff;
+  margin-bottom:8px;
+  font-size:0.85rem;
+  font-weight:600;
+}
+.badge-Catering{background:#E9BCEC;} 
+.badge-Decor{background:#AA6F73;} 
+.badge-Sound-DJs{background:#F9D5;} 
+.badge-Photographers{background:#e044aa;} 
+.badge-Makeup-Artist{background:#4B0082;} 
+.badge-Fashion-Designer{background:#CB7876;}
+.badge-Venue{background:#d37354;}
+.vendor-card button{
+  margin-top:8px;
+  padding:8px 14px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#f6d365,#fda085);
+  color:#fff;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.vendor-card button:hover{transform:scale(1.05);}
+
+/* Event Form */
+.event-form{
+  background:#fff;
+  margin:40px auto;
+  max-width:600px;
+  border-radius:15px;
+  padding:20px;
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+.event-form input, .event-form select, .event-form textarea, .event-form button{
+  font-size:1rem;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  width:100%;
+}
+.event-form button{
+  background: linear-gradient(90deg, #43e97b, #38f9d7); 
+  color:#fff; 
+  font-weight:600; 
+  cursor:pointer; 
+  border:none; 
+  transition: transform 0.2s;
+}
+.event-form button:hover{transform:scale(1.05);}
+
+/* Summary */
+.summary{
+  background:#fff;
+  max-width:600px;
+  margin:20px auto 60px;
+  border-radius:15px;
+  padding:20px;
+  box-shadow: var(--shadow);
+}
+.summary ul{list-style:none;padding:0;}
+.summary li{padding:5px 0;border-bottom:1px solid #eee;}
+.summary button{
+  margin-top:10px;
+  padding:10px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(90deg,#647dee,#7f53ac);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.summary button:hover{transform:scale(1.03);}
+
+/* Login & Signup Modal */
+.login-modal{
+  position:fixed;
+  top:0;left:0;width:100%;height:100%;
+  background:linear-gradient(135deg, rgba(106,27,154,0.85), rgba(67,233,123,0.85));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+.login-box{
+  background:#fff;
+  padding:30px 25px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,0.2);
+  width:90%;max-width:370px;
+  position:relative;
+}
+.login-box h2{color:var(--primary);margin-bottom:15px;}
+.login-box input{
+  margin-bottom:10px;width:100%;padding:10px;
+  border-radius:8px;border:1px solid #ccc;font-size:1rem;
+}
+.login-box button{
+  padding:10px;width:100%;border:none;border-radius:8px;
+  background:linear-gradient(90deg,#6a1b9a,#8e44ad);
+  color:#fff;font-weight:600;cursor:pointer;
+  transition:transform 0.2s;
+}
+.login-box button:hover{transform:scale(1.03);}
+.switch-link{color:var(--accent);font-size:0.9rem;cursor:pointer;display:block;margin-top:10px;}
+.switch-link:hover{text-decoration:underline;}
+.login-error{color:#fc5c65;font-size:0.9rem;display:none;margin-top:5px;}
+
+footer{
+  background:var(--primary);
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+
+/* Features Section */
+.features-section{
+  max-width:1200px;
+  margin:50px auto;
+  padding:0 20px;
+}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+.feature-card{
+  background:#fff;
+  border-radius:20px;
+  padding:20px;
+  box-shadow:var(--shadow);
+  transition:0.3s;
+  cursor: pointer;
+}
+.feature-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 28px rgba(0,0,0,0.25);
+}
+.feature-card h3{
+  color:var(--primary);
+  margin-bottom:10px;
+}
+.feature-card p{
+  font-size:0.95rem;
+  color:#444;
+}
+.feature-modal {
+  display: none;
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background: rgba(0,0,0,0.6);
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-modal-content {
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 15px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #333;
+}
+
+#featureOptions button {
+  margin: 8px 5px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#43e97b,#38f9d7);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+#featureOptions button:hover { transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Easeroots Event Planner</h1>
+  <button id="logoutBtn">Logout</button>
+</header>
+
+<nav>
+  <a href="#categories">Categories</a>
+  <a href="#plan">Book Event</a>
+</nav>
+
+<section class="hero">
+  <p> </p>
+</section>
+
+<!-- Features Section -->
+<section class="features-section" id="features">
+  <h2 style="text-align:center; margin-bottom:20px;">Core Website Modules</h2>
+
+  <div class="features-grid">
+    <div class="feature-card" data-feature="local-event">
+      <h3>Local Event Discovery & Venue Selection</h3>
+      <p>Find nearby event spots, halls, outdoor venues, and perfect locations based on your event type and guest size.</p>
+    </div>
+
+    <div class="feature-card" data-feature="theme-decoration">
+      <h3>Theme-Based Decoration & Customization</h3>
+      <p>Choose from curated themes and personalize color palettes, layouts, and décor arrangements.</p>
+    </div>
+
+    <div class="feature-card" data-feature="on-demand">
+      <h3>On-Demand Event Services</h3>
+      <p>Instant access to decorators, planners, photographers, caterers, DJs, makeup artists, and more.</p>
+    </div>
+
+    <div class="feature-card" data-feature="budget-packages">
+      <h3>Budget-Based Packages</h3>
+      <p>Get curated event packages that perfectly match your budget, theme, and guest list.</p>
+    </div>
+
+    <div class="feature-card" data-feature="real-time-booking">
+      <h3>Real-Time Booking & Availability</h3>
+      <p>Check live vendor availability, pricing, and instant booking confirmations.</p>
+    </div>
+
+    <div class="feature-card" data-feature="theme-suggestions">
+      <h3>Personalized Theme Suggestions</h3>
+      <p>AI-based suggestions based on mood, event type, trends, and your preferences.</p>
+    </div>
+
+    <div class="feature-card" data-feature="vendor-comparison">
+      <h3>Vendor Comparison Tools</h3>
+      <p>Compare vendors using reviews, ratings, portfolio work, pricing, and popularity.</p>
+    </div>
+
+    <div class="feature-card" data-feature="event-checklist">
+      <h3>Smart Event Checklist</h3>
+      <p>Automated to-do lists for décor, food, music, photography, invitations, and logistics.</p>
+    </div>
+
+    <div class="feature-card" data-feature="decor-marketplace">
+      <h3>Décor Marketplace</h3>
+      <p>Shop or rent décor props, stage elements, banners, flowers, and lighting accessories.</p>
+    </div>
+
+    <div class="feature-card" data-feature="digital-mockups">
+      <h3>Instant Digital Mockups</h3>
+      <p>Preview stage, entrance, and hall decoration layouts using digital mockup tools.</p>
+    </div>
+
+    <div class="feature-card" data-feature="trending-ideas">
+      <h3>Trending Ideas & Community Feed</h3>
+      <p>See trending event themes, ideas, décor inspiration, and real user event photos.</p>
+    </div>
+
+    <div class="feature-card" data-feature="secure-payment">
+      <h3>Secure Payment System</h3>
+      <p>Pay safely with encrypted transactions and receive instant receipts & confirmations.</p>
+    </div>
+
+    <div class="feature-card" data-feature="timeline-automation">
+      <h3>Event Timeline Automation</h3>
+      <p>Get reminders, vendor follow-ups, schedule planning, and automated event timelines.</p>
+    </div>
+
+    <div class="feature-card" data-feature="location-recommendations">
+      <h3>Location-Based Recommendations</h3>
+      <p>Smart location filters for nearby vendors, trending themes, and popular décor styles.</p>
+    </div>
+
+    <div class="feature-card" data-feature="live-chat">
+      <h3>Customer-Vendor Live Chat</h3>
+      <p>Chat with vendors instantly for queries, customizations, and price negotiations.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Feature Popup Modal -->
+<div class="feature-modal" id="featureModal">
+  <div class="feature-modal-content">
+    <span class="close-modal" id="closeFeatureModal">&times;</span>
+    <h3 id="featureTitle"></h3>
+    <p id="featureDescription"></p>
+    <div id="featureOptions">
+      <!-- Options will be dynamically added here -->
+    </div>
+  </div>
+</div>
+
+<!-- Event Categories -->
+<section class="event-categories" id="categories">
+  <h2 style="text-align:center; margin-bottom:20px;">Choose Your Event Category</h2>
+  <div class="category-grid">
+    <div class="category-card"><img src="/static/images/wedding.png" alt="Wedding"><p>Wedding</p></div>
+    <div class="category-card"><img src="/static/images/birthday.png" alt="Birthday Party"><p>Birthday Party</p></div>
+    <div class="category-card"><img src="/static/images/corporate_event.png" alt="Corporate Event"><p>Corporate Event</p></div>
+    <div class="category-card"><img src="/static/images/workshops.png" alt="Workshop"><p>Workshop</p></div>
+    <div class="category-card"><img src="/static/images/festivals.png" alt="Festival"><p>Festival</p></div>
+    <div class="category-card"><img src="/static/images/concert_party.png" alt="Concert Party"><p>Concert Party</p></div>
+    <div class="category-card"><img src="/static/images/fashion_show.png" alt="Fashion Show"><p>Fashion Show</p></div>
+    <div class="category-card"><img src="/static/images/college_fest.png" alt="College Fest"><p>College Fest</p></div>
+  </div>
+</section>
+
+<section class="event-form" id="plan">
+  <label for="eventType">Event Type</label>
+  <select id="eventType">
+    <option>Birthday Party</option>
+    <option>Wedding</option>
+    <option>Corporate Event</option>
+    <option>Festival</option>
+    <option>Other</option>
+  </select>
+  <label for="eventDate">Date</label>
+  <input type="date" id="eventDate">
+  <label for="eventLocation">Location</label>
+  <input type="text" id="eventLocation" placeholder="Enter city or address">
+  <label for="eventDetails">Details</label>
+  <textarea id="eventDetails" rows="2" placeholder="Describe your event"></textarea>
+  <button id="findVendorsBtn">Find Vendors</button>
+</section>
+
+<section class="vendor-grid" id="vendors"></section>
+
+<section class="summary" id="summary">
+  <h3>Your Event Summary</h3>
+  <ul id="summaryList"></ul>
+  <button id="bookEventBtn">Book & Organize Event</button>
+</section>
+
+<section class="summary" id="bookedEventsSection">
+  <h3>Booked Events</h3>
+  <ul id="bookedEventsList"></ul>
+  <button id="refreshBookingsBtn">Refresh Booked Events</button>
+</section>
+
+<footer>
+  <p>&copy; 2025 Easeroots Events. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN & SIGNUP MODAL -->
+<div class="login-modal" id="loginModal">
+  <div class="login-box">
+    <h2 id="modalTitle">Login to Continue</h2>
+    <input type="tel" id="mobileInput" placeholder="Mobile Number (10 digits)" pattern="[0-9]{10}" required>
+    <input type="email" id="emailInput" placeholder="Email" required>
+    <input type="password" id="passwordInput" placeholder="Password" required>
+    <button id="loginBtn">Login</button>
+    <p class="switch-link" id="switchToSignup">Don't have an account? Sign up</p>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<script>
+// ✅ Updated Login/Signup Logic
+const modalTitle = document.getElementById('modalTitle');
+const loginBtn = document.getElementById('loginBtn');
+const switchToSignup = document.getElementById('switchToSignup');
+let isSignup = false;
+
+switchToSignup.addEventListener('click', ()=>{
+  isSignup = !isSignup;
+  modalTitle.textContent = isSignup ? "Create Your Account" : "Login to Continue";
+  loginBtn.textContent = isSignup ? "Sign Up" : "Login";
+  switchToSignup.textContent = isSignup ? "Already have an account? Login" : "Don't have an account? Sign up";
+});
+
+const loginModal = document.getElementById('loginModal');
+const loginError = document.getElementById('loginError');
+const logoutBtn = document.getElementById('logoutBtn');
+
+loginBtn.addEventListener('click', async () => {
+  const mobile = document.getElementById('mobileInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  const password = document.getElementById('passwordInput').value.trim();
+
+  loginError.style.display = 'none';
+  
+  // Validation
+  if (!/^\d{10}$/.test(mobile)) { 
+    loginError.textContent = "Enter valid 10-digit mobile."; 
+    loginError.style.display='block'; 
+    return; 
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { 
+    loginError.textContent = "Enter valid email."; 
+    loginError.style.display='block'; 
+    return; 
+  }
+  if (password.length < 4) { 
+    loginError.textContent = "Password must be at least 4 characters."; 
+    loginError.style.display='block'; 
+    return; 
+  }
+
+  try {
+    const endpoint = isSignup ? '/api/register' : '/api/login';
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ mobile, email, password }),
+      credentials: 'include'
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      sessionStorage.setItem('userMobile', mobile);
+      sessionStorage.setItem('userEmail', email);
+      loginModal.style.display = 'none';
+      logoutBtn.style.display = 'block';
+      alert(data.message);
+      
+      // Reset form if it was signup
+      if (isSignup) {
+        isSignup = false;
+        modalTitle.textContent = "Login to Continue";
+        loginBtn.textContent = "Login";
+        switchToSignup.textContent = "Don't have an account? Sign up";
+      }
+    } else {
+      loginError.textContent = data.error;
+      loginError.style.display = 'block';
+    }
+  } catch (error) {
+    loginError.textContent = "Network error. Please try again.";
+    loginError.style.display = 'block';
+  }
+});
+
+logoutBtn.addEventListener('click', async () => {
+  try {
+    const response = await fetch('/api/logout', {
+      method: 'POST',
+      credentials: 'include'
+    });
+    
+    sessionStorage.clear();
+    logoutBtn.style.display = 'none';
+    loginModal.style.display = 'flex';
+    
+    // Clear any displayed bookings
+    document.getElementById('bookedEventsList').innerHTML = '<li>No booked events yet.</li>';
+  } catch (error) {
+    console.error('Logout error:', error);
+  }
+});
+
+// ✅ Category Click
+document.querySelectorAll('.category-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const category = card.querySelector('p').textContent;
+    document.getElementById('eventType').value = category;
+    document.getElementById('plan').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// ✅ Vendors
+const vendorsData = [
+  {"id":1,"name":"Catering","category":"Catering","img":"/static/images/caterers.png"},
+  {"id":2,"name":"Decor","category":"Decor","img":"/static/images/decoraters.png"},
+  {"id":3,"name":"DJ Beats","category":"Sound-DJs","img":"/static/images/Dj.png"},
+  {"id":4,"name":"Moments Photo","category":"Photographers","img":"/static/images/Photographers.png"},
+  {"id":5,"name":"Glam Artists","category":"Makeup-Artist","img":"/static/images/Makeup_Artist.png"},
+  {"id":6,"name":"Fashion House","category":"Fashion-Designer","img":"/static/images/Fashion_designer.png"},
+  {"id":7,"name":"Venue","category":"Venue","img":"/static/images/Venues.png"}
+];
+
+const vendorsContainer = document.getElementById('vendors');
+const summaryList = document.getElementById('summaryList');
+let selectedVendors = [];
+
+function renderVendors() {
+  vendorsContainer.innerHTML = '';
+  vendorsData.forEach(vendor => {
+    const div = document.createElement('div');
+    div.className = 'vendor-card';
+    div.innerHTML = `
+      <img src="${vendor.img}" class="vendor-img">
+      <div class="vendor-badge badge-${vendor.category.replace(/\s/g,'-')}">${vendor.category}</div>
+      <h4>${vendor.name}</h4>
+      <button onclick="addVendor(${vendor.id})">Add</button>`;
+    vendorsContainer.appendChild(div);
+  });
+}
+
+function addVendor(id) {
+  const vendor = vendorsData.find(v => v.id === id);
+  if (!selectedVendors.includes(vendor.name)) selectedVendors.push(vendor.name);
+  updateSummary();
+}
+
+function updateSummary() {
+  summaryList.innerHTML = '';
+  summaryList.innerHTML += `<li><strong>Event:</strong> ${document.getElementById('eventType').value}</li>`;
+  summaryList.innerHTML += `<li><strong>Date:</strong> ${document.getElementById('eventDate').value}</li>`;
+  summaryList.innerHTML += `<li><strong>Location:</strong> ${document.getElementById('eventLocation').value}</li>`;
+  summaryList.innerHTML += `<li><strong>Details:</strong> ${document.getElementById('eventDetails').value}</li>`;
+  summaryList.innerHTML += `<li><strong>Vendors:</strong> ${selectedVendors.join(', ')}</li>`;
+}
+
+document.getElementById('findVendorsBtn').addEventListener('click', () => {
+  renderVendors();
+  updateSummary();
+});
+
+// ✅ Updated Booking Logic
+document.getElementById('bookEventBtn').addEventListener('click', async () => {
+  const eventData = {
+    type: document.getElementById('eventType').value,
+    date: document.getElementById('eventDate').value,
+    location: document.getElementById('eventLocation').value,
+    details: document.getElementById('eventDetails').value,
+    vendors: [...selectedVendors]
+  };
+
+  if (!eventData.date || !eventData.location) {
+    alert('Please fill all event details before booking.');
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/book', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(eventData),
+      credentials: 'include'
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      alert('🎉 Event booked successfully!');
+      renderBookedEvents();
+      // Clear form
+      selectedVendors = [];
+      updateSummary();
+    } else {
+      alert('Error: ' + data.error);
+    }
+  } catch (error) {
+    alert('Network error. Please try again.');
+  }
+});
+
+// ✅ Updated Bookings Display
+async function renderBookedEvents() {
+  try {
+    const response = await fetch('/api/bookings', {
+      credentials: 'include'
+    });
+    
+    const data = await response.json();
+    const list = document.getElementById('bookedEventsList');
+    
+    if (data.success) {
+      const bookings = data.bookings;
+      
+      if (bookings.length === 0) {
+        list.innerHTML = '<li>No booked events yet.</li>';
+        return;
+      }
+
+      list.innerHTML = '';
+      bookings.forEach((b) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <strong>${b.type}</strong> on ${b.date}<br>
+          <em>${b.location}</em> — Vendors: ${b.vendors.join(', ')}<br>
+          <small>By: ${b.user_email} | ${new Date(b.timestamp).toLocaleString()}</small>
+        `;
+        list.appendChild(li);
+      });
+    } else {
+      list.innerHTML = '<li>Please login to view bookings.</li>';
+    }
+  } catch (error) {
+    console.error('Error fetching bookings:', error);
+    document.getElementById('bookedEventsList').innerHTML = '<li>Error loading bookings.</li>';
+  }
+}
+
+document.getElementById('refreshBookingsBtn').addEventListener('click', renderBookedEvents);
+
+// ✅ Check authentication on page load
+async function checkAuth() {
+  try {
+    const response = await fetch('/api/check-auth', {
+      credentials: 'include'
+    });
+    
+    const data = await response.json();
+    
+    if (data.authenticated) {
+      sessionStorage.setItem('userMobile', data.user.mobile);
+      sessionStorage.setItem('userEmail', data.user.email);
+      logoutBtn.style.display = 'block';
+      loginModal.style.display = 'none';
+    } else {
+      logoutBtn.style.display = 'none';
+      loginModal.style.display = 'flex';
+    }
+  } catch (error) {
+    console.error('Auth check failed:', error);
+    loginModal.style.display = 'flex';
+  }
+}
+
+// ✅ On page load
+window.addEventListener('DOMContentLoaded', () => {
+  checkAuth();
+  renderBookedEvents();
+});
+
+// Feature Modal Logic
+const featureModal = document.getElementById('featureModal');
+const closeFeatureModal = document.getElementById('closeFeatureModal');
+const featureTitle = document.getElementById('featureTitle');
+const featureDescription = document.getElementById('featureDescription');
+const featureOptions = document.getElementById('featureOptions');
+
+// Feature data with options for each feature
+const featureData = {
+    "local-event": {
+        title: "Local Event Discovery & Venue Selection",
+        description: "Find nearby event spots, halls, outdoor venues, and perfect locations based on your event type and guest size.",
+        options: ["Nearby Halls", "Outdoor Venues", "Banquet Spaces", "Beach Locations", "Garden Venues", "Hotel Ballrooms", "Conference Centers"]
+    },
+    "theme-decoration": {
+        title: "Theme-Based Decoration & Customization",
+        description: "Choose from curated themes and personalize color palettes, layouts, and décor arrangements.",
+        options: ["Romantic Wedding", "Vintage Theme", "Modern Minimalist", "Bohemian Style", "Corporate Elegance", "Festival Vibes", "Custom Theme Builder"]
+    },
+    "on-demand": {
+        title: "On-Demand Event Services",
+        description: "Instant access to decorators, planners, photographers, caterers, DJs, makeup artists, and more.",
+        options: ["Event Planners", "Photographers", "Catering Services", "DJ & Sound", "Makeup Artists", "Decorators", "Security Services"]
+    },
+    "budget-packages": {
+        title: "Budget-Based Packages",
+        description: "Get curated event packages that perfectly match your budget, theme, and guest list.",
+        options: ["Basic Package ($1K-3K)", "Standard Package ($3K-7K)", "Premium Package ($7K-15K)", "Luxury Package ($15K+)", "Custom Quote", "Compare Packages"]
+    },
+    "real-time-booking": {
+        title: "Real-Time Booking & Availability",
+        description: "Check live vendor availability, pricing, and instant booking confirmations.",
+        options: ["Check Availability", "Live Pricing", "Instant Booking", "Reservation Calendar", "Waitlist Option", "Booking History"]
+    },
+    "theme-suggestions": {
+        title: "Personalized Theme Suggestions",
+        description: "AI-based suggestions based on mood, event type, trends, and your preferences.",
+        options: ["Mood-based Themes", "Seasonal Suggestions", "Trending Styles", "Color Palette Generator", "Style Quiz", "Inspiration Gallery"]
+    },
+    "vendor-comparison": {
+        title: "Vendor Comparison Tools",
+        description: "Compare vendors using reviews, ratings, portfolio work, pricing, and popularity.",
+        options: ["Compare Prices", "View Ratings", "Portfolio Gallery", "Customer Reviews", "Availability Compare", "Side-by-Side View"]
+    },
+    "event-checklist": {
+        title: "Smart Event Checklist",
+        description: "Automated to-do lists for décor, food, music, photography, invitations, and logistics.",
+        options: ["Décor Checklist", "Food & Catering", "Music & Entertainment", "Photography Timeline", "Invitation Schedule", "Logistics Planning"]
+    },
+    "decor-marketplace": {
+        title: "Décor Marketplace",
+        description: "Shop or rent décor props, stage elements, banners, flowers, and lighting accessories.",
+        options: ["Stage Elements", "Lighting", "Floral Arrangements", "Table Settings", "Banners & Signs", "Rental Items"]
+    },
+    "digital-mockups": {
+        title: "Instant Digital Mockups",
+        description: "Preview stage, entrance, and hall decoration layouts using digital mockup tools.",
+        options: ["Stage Layout", "Entrance Design", "Seating Arrangement", "Lighting Preview", "3D Venue View", "Save & Share"]
+    },
+    "trending-ideas": {
+        title: "Trending Ideas & Community Feed",
+        description: "See trending event themes, ideas, décor inspiration, and real user event photos.",
+        options: ["Trending Themes", "User Galleries", "Inspiration Boards", "Style Guides", "Community Posts", "Save Favorites"]
+    },
+    "secure-payment": {
+        title: "Secure Payment System",
+        description: "Pay safely with encrypted transactions and receive instant receipts & confirmations.",
+        options: ["Credit/Debit Cards", "Digital Wallets", "Bank Transfer", "Payment Plans", "Instant Receipts", "Booking Confirmations"]
+    },
+    "timeline-automation": {
+        title: "Event Timeline Automation",
+        description: "Get reminders, vendor follow-ups, schedule planning, and automated event timelines.",
+        options: ["Vendor Reminders", "Guest Follow-ups", "Schedule Planning", "Task Automation", "Progress Tracking", "Timeline Export"]
+    },
+    "location-recommendations": {
+        title: "Location-Based Recommendations",
+        description: "Smart location filters for nearby vendors, trending themes, and popular décor styles.",
+        options: ["Nearby Vendors", "Local Trends", "Popular Styles", "Area-specific Themes", "Travel Distance Filter", "Local Reviews"]
+    },
+    "live-chat": {
+        title: "Customer-Vendor Live Chat",
+        description: "Chat with vendors instantly for queries, customizations, and price negotiations.",
+        options: ["Instant Messaging", "Video Calls", "File Sharing", "Quote Requests", "Customization Chat", "Quick Responses"]
+    }
+};
+
+// Open modal when feature card clicked
+document.querySelectorAll('.feature-card').forEach(card => {
+    card.addEventListener('click', () => {
+        const featureId = card.getAttribute('data-feature');
+        const feature = featureData[featureId];
+        
+        if (feature) {
+            featureTitle.textContent = feature.title;
+            featureDescription.textContent = feature.description;
+            
+            // Clear previous buttons
+            featureOptions.innerHTML = '';
+            feature.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.textContent = opt;
+                btn.addEventListener('click', () => alert(`You selected: ${opt}`));
+                featureOptions.appendChild(btn);
+            });
+            
+            featureModal.style.display = 'flex';
+        }
+    });
+});
+
+// Close modal
+closeFeatureModal.addEventListener('click', () => {
+    featureModal.style.display = 'none';
+});
+
+// Close when clicking outside modal
+window.addEventListener('click', (e) => {
+    if (e.target === featureModal) {
+        featureModal.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>
